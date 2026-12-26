@@ -60828,3 +60828,27 @@ python3 -I experiments/coda-profile-transfer-cross-ocean/render_report.py \
 ```
 
 Expect `frozen_overall_verdict=SUPPORTED | posthoc_interpretation=CANNOT_TELL` (`S782M_CLEAN_CONF80` `0.083009`/`0.189007`/`0.340226` `p_null=0.0050`; `S782M_ALL_CLEAN` `0.086468`/`0.174134`/`0.333827` `p_null=0.0050`; `S782M_CROSS_DIALECT` `0.115584`/`0.255092`/`0.344215` `p_null=0.0050`; `S01_ALL` `0.060936`/`0.114664`/`0.151210` `p_null=0.0050`; `S01_CROSS_CLAN` `FAILED_NULL` `0.095356`/`0.083585`/`0.080113` `p_null=0.9450`; post-hoc typeless circularity `20/20` at `p_null=0.0050`, day-shuffle `0/200`, EC1 donor-size subsampling `27/300` `9.0%`) and `CHECK PASS`.
+
+## 4-click vs 5–10-click Weber-scaling audit (`S02` Pacific 4-click & `S19A` `Focal == 1`, `T-2124` follow-up)
+
+- Plan (frozen before scoring, `a2870ba40`): [experiments/weber-4click-audit/plan.md](weber-4click-audit/plan.md)
+- Scoring script: [experiments/weber-4click-audit/score.py](weber-4click-audit/score.py)
+- Independent verifier: [experiments/weber-4click-audit/check.py](weber-4click-audit/check.py)
+- Report generator: [experiments/weber-4click-audit/render_report.py](weber-4click-audit/render_report.py)
+- Derived results: [experiments/weber-4click-audit/results.json](weber-4click-audit/results.json)
+- Report: [theories/current/weber-4click-audit.md](../theories/current/weber-4click-audit.md)
+
+Python 3.11+, standard library only. Obtain `pacific_coda_data.csv` ([S02](../SOURCES.md#s02-pacific-codas), SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`) and `dswp-2014-2016-retagged-maor-2025.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) separately.
+
+```sh
+python3 -I experiments/weber-4click-audit/score.py \
+  --s02 "$D/S02/pacific_coda_data.csv" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
+  --out experiments/weber-4click-audit/results.json
+
+python3 -I experiments/weber-4click-audit/check.py \
+  --s02 "$D/S02/pacific_coda_data.csv" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect `VERDICT: REPLICATES_FIXED_MS_4CLICK` (`S02_NC4_ALL` `+0.22734 [+0.13101, +0.35553]`, `S02_NC4_NON_REG` `+0.22996 [+0.12740, +0.35031]`, `beta_fit = +0.2699`; `S02_NC4_UNEVEN` `+0.29536` vs `S02_NC4_EVEN` `-0.13194`; `S19A_FOCAL_NC5_10` `+0.05940 [-0.08002, +0.15266]`; timing-grid sensitivity, added after scoring, even calls `-0.07220 [-0.16682, +0.02052]` without the coarse rows) and `CHECK PASS`.
