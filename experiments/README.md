@@ -146,6 +146,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3263 · Two March dates decide the opener test](opener-stability/README.md) · [Study](../theories/failed/opener-stability.md) · [Plan](opener-stability/plan.md) · [Bounds](opener-stability/arithmetic.md). Reconstruct 45 windows, compare 8,192 completions, remove dates from scoring and training, and verify the decision and mixture bounds with Lean.
 
+[T-3302 · Disjoint clicks in two conversations](../theories/current/disjoint-clicks.md) · [Replay](disjoint-clicks/README.md). Compare all three-series orderings on paired clicks and check local arrival differences.
+
 [T-3036 · Calls off Dominica, labelled as diving or not](dive-call-labels/README.md). Python only: `python3 -I experiments/dive-call-labels/check.py` recomputes the 1,156 tag labels and should print [check.txt](dive-call-labels/check.txt).
 
 [T-2846 · Watkins cross-pair ordinary track audit](watkins-track-crosscheck/README.md) · [Report](../theories/failed/watkins-track-crosscheck.md) · Full-match and [four-click prefix-only](watkins-track-crosscheck/README.md#four-click-prefix-follow-up) engineering gates failed on both main tapes; replay needs six pinned derived gzip tables only.
