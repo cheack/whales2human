@@ -13,7 +13,7 @@ Using `S429C` (`clall.txt`, SHA-256 `26606776...`; `ListOfTagsUsed.txt`, SHA-256
 
 | Analysis | Tags | Dives | Intervals | Equal-Tag `b_tag` | Positive Tags | `p_tag` | `p_shift` | 95% Tag-Bootstrap CI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **Primary `P1`: `>= 0.75 z_max` partial (`| depth_km`)** | 117 | 822 | 2,032,065 | **+0.0061** | 50/117 | 0.5342 | 0.5130 | `[−0.0134, +0.0249]` |
+| **Primary `P1`: `>= 0.75 z_max` partial (adjusted for depth)** | 117 | 822 | 2,032,065 | **+0.0061** | 50/117 | 0.5342 | 0.5130 | `[−0.0134, +0.0249]` |
 | Guard `G1`: `>= 0.85 z_max` core partial | 116 | 811 | 1,379,377 | +0.0334 | 68/116 | 0.0028 | 0.0140 | `[+0.0133, +0.0559]` |
 | Guard `G2`: `>= 0.75 z_max` unadjusted (`no depth`) | 117 | 822 | 2,032,065 | +0.0059 | 54/117 | 0.5575 | 0.4092 | `[−0.0152, +0.0274]` |
 | Guard `G3`: all tags `>= 0.75 z_max` partial | 149 | 1,071 | 2,463,041 | +0.0013 | 61/149 | 0.8927 | 0.8723 | `[−0.0169, +0.0196]` |
