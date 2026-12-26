@@ -1,7 +1,8 @@
 """Did a sperm whale make this row of 5 to 14 clicks? A small network, and older ways to beat
 
   python3 whose.py pack ROWS ROWS.npz                 all rows that rows.py cut, in one file
-  python3 whose.py learn ROWS.npz MODELS STEPS        teaches the networks and the regressions at the open places, and sets the limits on fortnights that did not teach. Writes MODELS/*.pt, ways.json
+  python3 whose.py learn ROWS.npz MODELS STEPS        teaches the networks and sets the limits. Writes MODELS/trained-*.pt and trained-ways.json
+  score, table, codas and apply use the pinned release by default; add --trained at the end to score locally trained models instead.
   python3 whose.py score ROWS.npz MODELS PART         test 1. PART is check (the fortnights that did not teach) or closed (the places that nothing here has heard)
   python3 whose.py table ROWS.npz MODELS PART OUT.csv.gz   what every way says about each row of a part
   python3 whose.py again closed.csv.gz ways.json closed    test 1 once more from such a table, without sound and without a graphics card
@@ -17,6 +18,7 @@ import csv
 import datetime
 import gzip
 import hashlib
+import io
 import json
 import pathlib
 import subprocess
@@ -32,6 +34,7 @@ SEEDS, LEVELS = 2, [0, 14, 16, 19, 23, 99]  # networks, dB over the background
 TONE, QUIET = 0.15, 15  # how strong the made-up filters are, dB of the loudest noise under the clicks
 PASS, DRAWS = 0.05, 10000  # share of the rows "without" that may pass on the fortnights for the limits, drawings for an interval
 MORE, EXTRA = 0.20, 0.05  # test 1: so many more rows found than by the pulse test, and at most so many more passed
+FROZEN_WAYS = pathlib.Path(__file__).with_name("ways.json")
 
 
 def pack(folder, out):
@@ -248,14 +251,45 @@ def teach(rows, use, path, steps, seed):
     )
 
 
+def load_models(paths, hashes=None):
+    """Verify every pinned file, then load the very bytes that were checked."""
+    import torch
+
+    sources = []
+    for path in paths:
+        if hashes is None:
+            sources.append(path)
+            continue
+        data = path.read_bytes()
+        expected, found = hashes[path.name], hashlib.sha256(data).hexdigest()
+        if found != expected:
+            sys.exit(f"{path}: SHA-256 mismatch (expected {expected}, found {found})")
+        sources.append(io.BytesIO(data))
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    models = []
+    for source in sources:
+        model = network().to(dev).eval()
+        model.load_state_dict(torch.load(source, map_location=dev, weights_only=True))
+        models.append(model)
+    return dev, models
+
+
+def scoring_models(folder, trained):
+    folder = pathlib.Path(folder)
+    ways = json.loads(((folder / "trained-ways.json") if trained else FROZEN_WAYS).read_text())
+    prefix = "trained-" if trained else ""
+    models = load_models([folder / f"{prefix}{seed}.pt" for seed in range(SEEDS)], None if trained else ways["files"])
+    print("Scoring locally trained models." if trained else "Scoring pinned release models.")
+    return models, ways
+
+
 def hear(models, x, first, count):
     """What the networks say, the mean over hydrophones and networks. Above 0 they lean to a sperm whale"""
     import torch
 
-    dev, out = "cuda" if torch.cuda.is_available() else "cpu", np.zeros(len(first))
-    for seed in range(SEEDS):
-        model = network().to(dev).eval()
-        model.load_state_dict(torch.load(pathlib.Path(models) / f"{seed}.pt", map_location=dev))
+    dev, networks = models
+    out = np.zeros(len(first))
+    for model in networks:
         with torch.no_grad():
             for a in range(0, len(first), 512):
                 own = [np.arange(f, f + c) for f, c in zip(first[a : a + 512], count[a : a + 512], strict=True)]
@@ -274,16 +308,18 @@ def learn(rows, models, steps):
     for name, k in (("teach", use & (w > 0)), ("set the limits", limit)):
         print(f"{(k & rows.sperm).sum()} rows of sperm whales and {(k & ~rows.sperm).sum()} of others in {len(set(rows.week[k]))} weeks {name}", flush=True)
     ways = {name: line_up(x[w > 0], rows.sperm[w > 0], w[w > 0]) for name, x in inputs(rows).items()}
-    for seed in range(SEEDS):
-        if not (models / f"{seed}.pt").exists():
-            teach(rows, use, models / f"{seed}.pt", int(steps), seed)
+    paths = [models / f"trained-{seed}.pt" for seed in range(SEEDS)]
+    for seed, path in enumerate(paths):
+        if not path.exists():
+            teach(rows, use, path, int(steps), seed)
     _, of, n = np.unique(rows.week[limit], return_inverse=True, return_counts=True)
     share = 1 / len(n) / n[of]  # every week counts the same
-    for name, v in values(rows, models, ways).items():
+    print("Scoring locally trained models to set the limits.")
+    for name, v in values(rows, load_models(paths), ways).items():
         order = np.argsort(-v[limit])
         ways.setdefault(name, {})["limit"] = float(v[limit][order][np.searchsorted(np.cumsum(share[order]), PASS)])
-    ways["files"] = {f"{s}.pt": hashlib.sha256((models / f"{s}.pt").read_bytes()).hexdigest() for s in range(SEEDS)}
-    (models / "ways.json").write_text(json.dumps(ways, indent=1) + "\n")
+    ways["files"] = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    (models / "trained-ways.json").write_text(json.dumps(ways, indent=1) + "\n")
     print({k: round(v["limit"], 3) for k, v in ways.items() if "limit" in v})
 
 
@@ -369,8 +405,7 @@ def compare(rows, k, said, limits):
     return out
 
 
-def score(rows, models, which):
-    ways = json.loads((pathlib.Path(models) / "ways.json").read_text())
+def score(rows, models, ways, which):
     said, five = values(rows, models, ways), values(rows, models, ways, True)["network"]
     tell(rows, said, five, ways, which)
     silence(rows, models)
@@ -411,9 +446,8 @@ def tell(rows, said, five, ways, which):
 KEPT = ["clicks", "begin", "loud", "height", "khz", "clear"]
 
 
-def table(rows, models, which, out):
+def table(rows, models, ways, which, out):
     """What every way says about each row of a part, so that the score can be repeated without sound"""
-    ways = json.loads((pathlib.Path(models) / "ways.json").read_text())
     said, five = values(rows, models, ways), values(rows, models, ways, True)["network"]
     gap = [float(np.median(np.diff(rows.time[a : a + c]))) for a, c in zip(rows.first, rows.count, strict=True)]
     with gzip.open(out, "wt", newline="") as f:
@@ -557,9 +591,8 @@ def silence(rows, models):
         print("  {}: {:.3f} ({:.3f} to {:.3f})".format(name, *order(quiet, k, v)))
 
 
-def codas(rows, given, table, models):
+def codas(rows, given, table, models, ways):
     """Test 2, on the rows of #3170 that look like codas. What does the network say about those at Blake Escarpment whose clicks show no clear pulses?"""
-    ways = json.loads((pathlib.Path(models) / "ways.json").read_text())
     about = collections.defaultdict(list)
     with open(table) as f:
         for r in csv.DictReader(f):
@@ -600,8 +633,7 @@ def codas(rows, given, table, models):
         print(f"  {name}: {k.sum()} rows, {both[0]}, {both[1]}, {100 * (given['clear'][k] > 0).mean():.0f}%")
 
 
-def apply(rows, models, out):
-    ways = json.loads((pathlib.Path(models) / "ways.json").read_text())
+def apply(rows, models, ways, out):
     said = values(rows, models, ways)
     with gzip.open(out, "wt", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -634,22 +666,28 @@ def count(path):
 
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
+    uses_models = step in ("score", "table", "codas", "apply")
+    trained = bool(uses_models and rest and rest[-1] == "--trained")
+    if trained:
+        rest.pop()
     size = {"pack": 2, "learn": 3, "score": 3, "table": 4, "again": 3, "codas": 4, "apply": 3, "count": 1}
     if size.get(step) != len(rest) or (step in ("score", "table", "again") and rest[2] not in ("check", "closed")):
         sys.exit(__doc__)
+    if uses_models:
+        models, ways = scoring_models(rest[3 if step == "codas" else 1], trained)
     if step == "pack":
         pack(*rest)
     elif step == "learn":
         learn(Rows(rest[0], "learn", "check"), *rest[1:])
     elif step == "score":
-        score(Rows(rest[0], rest[2]), *rest[1:])
+        score(Rows(rest[0], rest[2]), models, ways, rest[2])
     elif step == "table":
-        table(Rows(rest[0], rest[2]), *rest[1:])
+        table(Rows(rest[0], rest[2]), models, ways, *rest[2:])
     elif step == "again":
         again(*rest)
     elif step == "count":
         count(*rest)
     elif step == "codas":
-        codas(Rows(rest[0], "closed"), Rows(rest[1], "given"), *rest[2:])
+        codas(Rows(rest[0], "closed"), Rows(rest[1], "given"), rest[2], models, ways)
     else:
-        apply(Rows(rest[0], "given"), *rest[1:])
+        apply(Rows(rest[0], "given"), models, ways, rest[2])

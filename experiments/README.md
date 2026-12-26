@@ -46647,9 +46647,21 @@ python3 figure.py closed.csv.gz ways.json whose.png       # needs matplotlib
 python3 rows.py cut list.csv.gz ROWS 8                    # an hour with eight processes
 python3 rows.py given rows-3170.csv FILES.json GIVEN 8
 python3 whose.py pack ROWS rows.npz && python3 whose.py pack GIVEN given.npz
-python3 whose.py learn rows.npz MODELS 6000               # or take MODELS from the release
-python3 whose.py score rows.npz MODELS closed
-python3 whose.py codas rows.npz given.npz rows-3170.csv MODELS
+```
+
+For pinned replay, put `0.pt` and `1.pt` from the release in `RELEASE`. Both SHA-256 hashes must match the committed `ways.json` before either model loads; the copy in the release is not needed.
+
+```sh
+python3 whose.py score rows.npz RELEASE closed
+python3 whose.py codas rows.npz given.npz rows-3170.csv RELEASE
+```
+
+To train and score your own models instead:
+
+```sh
+python3 whose.py learn rows.npz TRAINED 6000
+python3 whose.py score rows.npz TRAINED closed --trained
+python3 whose.py codas rows.npz given.npz rows-3170.csv TRAINED --trained
 ```
 
 `list.csv.gz` was drawn by `rows.py list PRESENCE.zip FILES.json CLOSED.csv list.csv.gz`, where `CLOSED.csv` was `sound.csv` of #3170 as of 26 December, 02:02 UTC.
