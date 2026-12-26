@@ -80,7 +80,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
 
-
+*Reviewed 2026-12-25 in [#2847](https://github.com/DenisSergeevitch/whales2human/pull/2847). No discovery changed and the progress bar is unchanged. [Search for diving calls](theories/failed/dive-call-search.md): a pattern of rhythm and sound tells the direction of a known call on tags, in line with [W02](discoveries/dive.md), but does not find such calls in other recordings. No listener was tested.*
 
 2026-12-26 · [#3264](https://github.com/DenisSergeevitch/whales2human/pull/3264) · No discovery changed. [Forecasting a third number](theories/current/before-third.md) found no warning gain in S19A. Two matching four-start sequences disagree about a third number. Caller identity remains unresolved and no progress check changes.
 
