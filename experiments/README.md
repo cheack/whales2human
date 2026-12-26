@@ -47572,6 +47572,44 @@ python3 -I experiments/track-persistence/recount.py experiments/track-persistenc
 
 Expect `none 3 157 92 68 28` first and `Checked 4,000 rows and the reported intervals.` last. The three pages give the full replay from the click tables.
 
+## T-3174 Did a sperm whale make this row?
+
+[Plan](whose-clicks/plan.md) · [rows](whose-clicks/rows.py) · [network, rivals and score](whose-clicks/whose.py) · recorded [teaching](whose-clicks/learn.txt), [open fortnights](whose-clicks/check.txt), [closed places](whose-clicks/closed.txt), [codas](whose-clicks/codas.txt), [after the score](whose-clicks/closed-after.txt), [rows of T-3099](whose-clicks/t3099.txt) · [networks](https://github.com/lemonleks/whales2human/releases/tag/whose-clicks) · [result](../theories/current/whose-clicks.md).
+
+**Test 1 without sound and without a graphics card**, some seconds, with numpy:
+
+```sh
+cd experiments/whose-clicks
+python3 whose.py again closed.csv.gz ways.json closed     # closed.txt up to "moments without a click", then closed-after.txt
+python3 whose.py count t3099.csv.gz | diff - t3099.txt && echo the same
+python3 figure.py closed.csv.gz ways.json whose.png       # needs matplotlib
+```
+
+**From the sound**, 91 GB pass through and none is kept. `FILES.json` is the list that `whale-minutes/listen.py files` makes, `PRESENCE.zip` that of `whale-minutes/days.py`. Teaching took nine minutes on a small graphics card, with PyTorch.
+
+```sh
+python3 rows.py cut list.csv.gz ROWS 8                    # an hour with eight processes
+python3 rows.py given rows-3170.csv FILES.json GIVEN 8
+python3 whose.py pack ROWS rows.npz && python3 whose.py pack GIVEN given.npz
+```
+
+For pinned replay, put `0.pt` and `1.pt` from the release in `RELEASE`. Both SHA-256 hashes must match the committed `ways.json` before either model loads; the copy in the release is not needed.
+
+```sh
+python3 whose.py score rows.npz RELEASE closed
+python3 whose.py codas rows.npz given.npz rows-3170.csv RELEASE
+```
+
+To train and score your own models instead:
+
+```sh
+python3 whose.py learn rows.npz TRAINED 6000
+python3 whose.py score rows.npz TRAINED closed --trained
+python3 whose.py codas rows.npz given.npz rows-3170.csv TRAINED --trained
+```
+
+`list.csv.gz` was drawn by `rows.py list PRESENCE.zip FILES.json CLOSED.csv list.csv.gz`, where `CLOSED.csv` was `sound.csv` of #3170 as of 26 December, 02:02 UTC.
+
 ## T-3213 Calls of any rhythm at Blake Escarpment
 
 [Plan](blake-calls/plan.md) · [program](blake-calls/calls.py) · recorded [open part](blake-calls/open.txt), [score](blake-calls/test.txt), [after the score](blake-calls/after.txt), [the same with other clicks beside a row](blake-calls/company.txt) · rows of the [open part](blake-calls/open.csv), the [test part](blake-calls/test.csv) and [with company](blake-calls/company.csv), those of 2018 [apart](blake-calls/company-open.csv) · [calls that do not end late](blake-calls/others.csv) · [what the program said on the way](blake-calls/found.txt) · [result](../theories/current/blake-calls.md).

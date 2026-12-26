@@ -50,6 +50,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3213 · Do the sperm whales of Blake Escarpment say what those of Dominica say?](blake-calls.md) They end their calls with a long gap, also if nobody looks for one. Whether they make the even five of Dominica is open: 105 calls that do not end late are listed and nobody has listened to them. A second place off the American coast with proven callers would tell whether this is one group or a whole sea.
 [T-3312 · Where are the whales that call at Blake Escarpment?](caller-place.md) Few calls seem to come from hunting depth. Tags on callers there, or a second recorder that hears the same calls, would settle the depths between 60 and 200 m, for which we are half blind.
+[T-3174 · Did a sperm whale make this row of clicks?](whose-clicks.md) A small network accepts many more rows of hunting whales than the pulse test, but its limit does not travel to every place. Rows from Hatteras that somebody names by listening would tell who passes there, and proven codas of a second place would be needed to teach it codas.
 [T-2960 · Gaps within archive dives](transit-dive-boundaries.md) compares 437 Norwegian dives with 237 ten-minute segments. Continuous audio and measured strokes could distinguish silent glides from missed detections.
 
 [T-3109 · Can an array distinguish moving sources from their images?](multi-scene.md)
