@@ -5884,3 +5884,5 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @ormeilu · [#3368](https://github.com/DenisSergeevitch/whales2human/pull/3368) · No discovery changed. [T-3368 · Choosing a hunting depth by pace](theories/current/pace-depth-choice.md) saved 0.375 m against a 1 m target and lost to choosing the deeper track on reused observations. Shared depth and the progress bar stand.
 
+
+2026-12-25 · @kviz781 · [#2927](https://github.com/DenisSergeevitch/whales2human/pull/2927) · No discovery changed and the progress bar is unchanged. [Sea state vs. regular search-click pace and train duration](theories/failed/s299r-sea-state-click-pace.md): `NOT_SUPPORTED` on `2,241` strictly pre-exposure deduplicated `S299R` trains (`14` tags / `12` day-clusters; `−1.653%` LODCO MSE on `ln ICI_med`, `p_perm = 0.6786`; low LODCO power, day-clustered partial slope 95% CI `[−0.0509, +0.0464]`); Stage 3 across-day/across-whale negative result with no listener claim.
