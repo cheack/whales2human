@@ -2924,6 +2924,9 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
 
+
+*Reviewed 2026-12-22 in [#1679](https://github.com/DenisSergeevitch/whales2human/pull/1679). No discovery changed. [T-1679](theories/failed/id-driftrank.md) The 30% recovery target failed despite high conditional agreement.*
+
 *Reviewed 2026-12-21 · @artkruglov with OpenAI Codex · [#1057](https://github.com/DenisSergeevitch/whales2human/pull/1057). No discovery changed. [T02 · Acoustic rivals](theories/failed/shortlist.md) found that the apparent advantage of two random names vanished with the closest competitors. No recipient was identified.*
 
 *Reviewed 2026-12-21 in [#1058](https://github.com/DenisSergeevitch/whales2human/pull/1058). No discovery changed. On 2022–2023 CETI remote sheets never used for W04, the frozen [fourth-click rule](theories/current/fourth-remote.md) gave 6/7 matched sevens vs 0.00 expected, on 2 recordings from one or two March 2023 days (inferred). The planned verdict is inconclusive. The cases form 4 peer-sharing groups. The contrast is mostly 7-click versus 5-click rows, possibly merged calls. At a 0.40 cutoff it is 4/13 vs 0.00. Same population, so no progress check passes.*
