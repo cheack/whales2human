@@ -1,10 +1,10 @@
 # T-2980 · Apparent ODBA–click-level association in `S299R` is not supported once unreliable short/high-rate trains are removed
 
-- **Verdict:** Frozen rule label `LOCOMOTOR_COUPLED_LEVEL` — **association is not supported once unreliable trains are removed** (Stage 3; zero listener claim; post hoc removal of `412` detector-unreliable trains per Isojunno et al. 2021 §2.3/§3.1 and [T-316](https://github.com/DenisSergeevitch/whales2human/pull/316) collapses `P1` from `-4.423 dB` to `-1.38 dB`, `6/11` neg, `p = 0.30`, and `G1` to `-0.77 dB`, `4/9`, `p = 0.43`)
+- **Verdict:** Frozen rule label `LOCOMOTOR_COUPLED_LEVEL` — **association is not supported once unreliable trains are removed** (Stage 3; zero listener claim; post hoc removal of `412` detector-unreliable trains under the [T-316](https://github.com/DenisSergeevitch/whales2human/pull/316) rule `ClickN <= 5` or `> 5/s` collapses `P1` from `-4.423 dB` to `-1.375 dB`, `6/11` neg, `p = 0.3037`, and `G1` to `-0.773 dB`, `4/9`, `p = 0.4336`; the source authors' rule `ClickN < 5` or `> 5/s` removes `396` trains and gives `P1 = -1.350 dB`, `p = 0.3330`, `G1 = -0.384 dB`, `p = 0.7188`)
 - **PR:** [#2980](https://github.com/DenisSergeevitch/whales2human/pull/2980)
 - **Frozen plan:** [`experiments/s299r-rc-odba-vs-click-level/plan.md`](../../experiments/s299r-rc-odba-vs-click-level/plan.md)
 - **Scorer & independent verifier:** [`score.py`](../../experiments/s299r-rc-odba-vs-click-level/score.py) · [`check.py`](../../experiments/s299r-rc-odba-vs-click-level/check.py) (pure Python stdlib, max diff `8.775e-13`)
-- **Dataset:** `S299R` (`s299r_supplement.csv`, strictly pre-exposure deduplicated unclipped `Focal == TRUE`, `ExposureType == BP`, `label == RC`, `zpeak0 < 187.9 dB`, `11` qualifying day-clusters, `2,214` trains; SHA-256 verified at runtime; Isojunno et al. / 3S northern Norway DTAG archive cited in [`SOURCES.md`](../../SOURCES.md))
+- **Dataset:** `S299R` (`s299r_supplement.csv`, before first sonar, deduplicated unclipped `Focal == TRUE`, `ExposureType == BP`, `label == RC`, `zpeak0 < 187.9 dB`, `11` qualifying day-clusters, `2,214` trains — `744` of which follow a tag's first `NS` ship approach; SHA-256 verified at runtime; Isojunno et al. / 3S northern Norway DTAG archive cited in [`SOURCES.md`](../../SOURCES.md))
 
 ## Plain-language summary
 
@@ -16,9 +16,9 @@ All rows are deduplicated on `(ind, sfromtot)` (keeping first), restricted to `F
 
 | Spec | Model & cohort | Clusters | Trains | `b_cluster` | `p_cluster` | `p_shift` | Pos clusters | 95% boot CI |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`P1` (primary)** | Partial OLS on `ln(odba_rms)`, unclipped `< 187.9 dB`, pre-exposure | 11 | 2,214 | `-4.423 dB` | `0.0215` | `0.0020` | `2/11` | `[-7.185, -1.379]` |
+| **`P1` (primary)** | Partial OLS on `ln(odba_rms)`, unclipped `< 187.9 dB`, before first sonar | 11 | 2,214 | `-4.423 dB` | `0.0215` | `0.0020` | `2/11` | `[-7.185, -1.379]` |
 | **`G1` (deep >= 200 m)** | Partial OLS on `ln(odba_rms)`, unclipped, `depth_mean >= 200 m` | 10 | 1,320 | `-4.171 dB` | `0.0332` | `0.0020` | `2/10` | `[-7.741, -1.036]` |
-| **`G2` (stroke rate)** | Partial OLS on `fluken / duration`, unclipped, pre-exposure | 11 | 2,214 | `+19.903` | `0.0811` | `0.0020` | `7/11` | `[+1.774, +41.395]` |
+| **`G2` (stroke rate)** | Partial OLS on `fluken / duration`, unclipped, before first sonar | 11 | 2,214 | `+19.903` | `0.0811` | `0.0020` | `7/11` | `[+1.774, +41.395]` |
 | **`G3` (incl. clipped)** | Partial OLS on `ln(odba_rms)`, all `zpeak0` (incl. `>= 187.9 dB`) | 12 | 2,905 | `-4.091 dB` | `0.0181` | `0.0020` | `2/12` | `[-6.676, -1.428]` |
 | **`G4` (all-`BP` unclipped)** | Partial OLS on `ln(odba_rms)`, unclipped, all `BP` rows | 12 | 3,729 | `-4.794 dB` | `0.0034` | `0.0020` | `1/12` | `[-6.829, -2.644]` |
 
