@@ -5844,6 +5844,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3328](https://github.com/DenisSergeevitch/whales2human/pull/3328) · No discovery changed. The [corrected depth forecast](theories/failed/depth-surprise.md#corrected-depth-forecast) still misses its 1% target.
 
+2026-12-26 · [#3329](https://github.com/DenisSergeevitch/whales2human/pull/3329) · No discovery changed. The [reversal warning](theories/failed/reversal-transfer.md) failed on four reused dates.
+
 2026-12-26 · @ivan-magda · [#3148](https://github.com/DenisSergeevitch/whales2human/pull/3148) · No discovery changed. [T-3148](theories/current/sixth-after-six.md) gained .000165 against a .005 floor on reused dates. No progress check passed. After review, 223/1,000 within-recording shuffles matched or exceeded the gain.
 
 *Reviewed 2026-12-26 in [#1562](https://github.com/DenisSergeevitch/whales2human/pull/1562). No discovery changed. The [T-801 clock correction](theories/failed/gap-activity.md#corrected-activity-comparison) excludes 11 March comparisons, realigns April sensors and retains the negative result.*
