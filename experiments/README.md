@@ -190,6 +190,8 @@ Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 
 
 [T-2974 · Bottom-phase search-click interval skewness (`S429C`)](s429c-bottom-click-rate-skewness/plan.md) · [`score.py`](s429c-bottom-click-rate-skewness/score.py) · [`check.py`](s429c-bottom-click-rate-skewness/check.py) · [Report](../theories/current/s429c-bottom-click-rate-skewness.md).
 
+[T-2982 · Regular click-train duration vs. non-buzz search pause (`S299R`)](s299r-rc-dur-vs-nonbuzz-pause/plan.md) · [`score.py`](s299r-rc-dur-vs-nonbuzz-pause/score.py) · [`check.py`](s299r-rc-dur-vs-nonbuzz-pause/check.py) · [Report](../theories/current/s299r-rc-dur-vs-nonbuzz-pause.md).
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
