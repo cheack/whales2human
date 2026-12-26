@@ -3212,6 +3212,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @ormeilu · [#3363](https://github.com/DenisSergeevitch/whales2human/pull/3363) | T-1171 · [Pace cutoff](theories/failed/pace-cutoff.md) | Reuse [S08](#s08-hawaiian-array), NOAA PIFSC HICEAS 2017 prepared for DCLDE 2022, through @lemonleks's [T-1171](theories/current/side-by-side.md) [direction tracks](experiments/beat-pace-trains.txt) on 16 July, 18 September and 28 October. [Digest and method](experiments/pace-cutoff/plan.md). Truncated click times and recomputed pace and forecast errors. No new audio or redistributed source files. |
 | 2026-12-26 | @ormeilu with OpenAI Codex · [#3365](https://github.com/DenisSergeevitch/whales2human/pull/3365) | [T-3365 · Within-hunt warning](theories/failed/within-hunt-warning.md) | [S429C](#s429c-click-times-of-tagged-sperm-whales) · Marques and field teams, clall.txt f35af43, local only. Rebuilt #3348 forecasts on eight spent dates and split held errors. Reused [S06](#s06-depth-and-posture) wear screens via #1632 and [S174G](#s174g-gulf-trio) Gulf timing via #996 and #1229 from the [parent plan](https://github.com/Waland2/whales2human/blob/2ab2b0736da49d92aaba22b31bd2528f10143f6a/experiments/paired-hunt-pace/plan.md). |
 | 2026-12-26 | @ormeilu · [#3368](https://github.com/DenisSergeevitch/whales2human/pull/3368) | [T-3368 · Choosing a hunting depth by pace](theories/current/pace-depth-choice.md) | Reuse [T-2986](tools/whale-minutes.md) by @lemonleks after @abarsegov. [13 verified tables](experiments/pace-depth-choice/inputs.sha256) for four Blake Escarpment deployments from [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire, JASCO, ADEON team and NOAA NCEI. Used minute intervals, bearings and depths, file duration and fit, track quality and day kind. The day catalogue includes Martin and Miksis-Olds [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) context, CC BY 4.0. No new audio or source rows. |
+| 2026-12-25 | @lebedevilya · [#3178](https://github.com/DenisSergeevitch/whales2human/pull/3178) | [Infra · S-AZORES-ECHO deduplication](#s-azores-echo-surface-returns-and-pressure) | Consolidated the duplicate `## S-AZORES-ECHO` heading into a `### Foraging clicks and potential prey traces` subsection under `## S-AZORES-ECHO Surface returns and pressure` with an explicit `<a id="s-azores-echo-foraging-clicks-and-potential-prey-traces"></a>` anchor so `tools/check_replays.py`'s `source_errors()` returns `[]` with zero words lost and all existing links preserved. No new data or external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -10558,6 +10559,12 @@ times, potential prey and bottom echo tracks and depth at 25 Hz.
 Timing joins, forecasts and controls are ours. No recordings or
 original data files redistributed.
 
+<a id="s-azores-echo-foraging-clicks-and-potential-prey-traces"></a>
+
+### Foraging clicks and potential prey traces
+
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg Madsen**. [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134); [original Dryad data](https://doi.org/10.5061/dryad.tqjq2bvwg), [archived CC0 release](https://zenodo.org/records/3981161). One echo-bearing tagged whale recorded in the Azores, 27 dives. Use the authors’ focal click times and their separate potential-prey echo traces, not alleged recipient labels; trace interiors are interpolated. The two native MAT inputs and historical workbook are [pinned by hash](experiments/sonar-prefix/inputs.sha256), not redistributed. See [early-rhythm specificity check](theories/failed/sonar-prefix.md).
+
 ## S793R Regularity inputs
 
 **Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
@@ -10597,10 +10604,6 @@ for S279A NOAA SWFSC [audio](https://doi.org/10.25921/dyh7-sb91) (NCEI terms),
 S279R Simonis et al. [field methods](https://doi.org/10.25923/w5xx-jz73)
 and S285A Rankin et al. [Adrift markers](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9)
 (CC0 1.0). None of the underlying files were needed for this bound.
-
-## S-AZORES-ECHO Foraging clicks and potential prey traces
-
-**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg Madsen**. [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134); [original Dryad data](https://doi.org/10.5061/dryad.tqjq2bvwg), [archived CC0 release](https://zenodo.org/records/3981161). One echo-bearing tagged whale recorded in the Azores, 27 dives. Use the authors’ focal click times and their separate potential-prey echo traces, not alleged recipient labels; trace interiors are interpolated. The two native MAT inputs and historical workbook are [pinned by hash](experiments/sonar-prefix/inputs.sha256), not redistributed. See [early-rhythm specificity check](theories/failed/sonar-prefix.md).
 
 ## S1020D Second by second profile
 
