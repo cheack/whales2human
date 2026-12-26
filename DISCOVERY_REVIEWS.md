@@ -5848,6 +5848,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3329](https://github.com/DenisSergeevitch/whales2human/pull/3329) · No discovery changed. The [reversal warning](theories/failed/reversal-transfer.md) failed on four reused dates.
 
+2026-12-26 · [#3334](https://github.com/DenisSergeevitch/whales2human/pull/3334) · No discovery changed. The [T-746 ceiling](theories/failed/buzz-recency-746.md#corrected-ranking-after-the-plot-audit) rises above half after correcting missing marks but stays below 60%.
+
 2026-12-26 · @ivan-magda · [#3148](https://github.com/DenisSergeevitch/whales2human/pull/3148) · No discovery changed. [T-3148](theories/current/sixth-after-six.md) gained .000165 against a .005 floor on reused dates. No progress check passed. After review, 223/1,000 within-recording shuffles matched or exceeded the gain.
 
 *Reviewed 2026-12-26 in [#1562](https://github.com/DenisSergeevitch/whales2human/pull/1562). No discovery changed. The [T-801 clock correction](theories/failed/gap-activity.md#corrected-activity-comparison) excludes 11 March comparisons, realigns April sensors and retains the negative result.*
