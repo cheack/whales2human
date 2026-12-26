@@ -237,6 +237,8 @@ python3 live_count.py live.csv calls.csv others.csv made-live-gulf.csv made-live
 
 **The verdict stays the one that the note of 16:09 asks for,** with calls of 25 clicks or less: the live forecast stays open. The second reader misses the same three points in the Gulf as before. Beside it [the output](live.txt) shows the same count with calls of any length, and with those alone that had begun a minute before or earlier, so that a listener could know how they had ended. There the second reader still misses one point, 80 of 100 with its misreading taken out. The practice output stays as the program of that time wrote it.
 
+Rule 1 of the test, for the calls read afterwards, leaves out the same long rows. [slowing.py](slowing.py) now shows it with rows of any length, too ([output](slowing.txt), added at 20:33 UTC). Its verdicts stay as they are.
+
 `live.csv` now comes in three parts, because it got longer:
 
 ```sh

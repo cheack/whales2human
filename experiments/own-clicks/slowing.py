@@ -45,8 +45,8 @@ def main(calls, others):
             E = np.array(list(E.values())); d = lambda t: t[0] / t[1] - t[2] / t[3]; g = np.random.default_rng(1); a, b = np.nanpercentile([d(E[g.integers(0, len(E), len(E))].sum(0)) for _ in range(2000)], (2.5, 97.5)); print(f"      slowing already less even: {d(E.sum(0)):+.3f} ({a:+.3f} to {b:+.3f}), whole encounters drawn again")
             long = np.array([len(r[col]) + 1 > count.LONGEST for r in Q]); print(f"      rows of more than {count.LONGEST} clicks: right {h[long].sum()} of {long.sum()}; of {count.LONGEST} clicks or less: {h[~long].sum()} of {(~long).sum()}")
             q = [(r["encounter"], r[col], r["pace"]) for r in R if r["sea"] == sea]
-            for name, z in (("as planned", q), (f"with rows of {count.LONGEST} clicks or less on both sides", [c for c in q if len(c[1]) + 1 <= count.LONGEST])):
-                T = count.counting(z); gain = [t[1] - t[2] for t in T]; a, b = count.limits(gain, [t[0] for t in T]); print(f"      rule 1 {name}: right {sum(t[1] for t in T)} of {len(T)}, calls that had not slowed at that click let expect {sum(t[2] for t in T):.1f}, more by {np.mean(gain):+.3f} ({a:+.3f} to {b:+.3f})")
+            for name, z, most in (("as planned", q, count.LONGEST), (f"with rows of {count.LONGEST} clicks or less on both sides", [c for c in q if len(c[1]) + 1 <= count.LONGEST], count.LONGEST), ("with rows of any length on both sides", q, 10 ** 6)):
+                T = count.counting(z, most); gain = [t[1] - t[2] for t in T]; a, b = count.limits(gain, [t[0] for t in T]); print(f"      rule 1 {name}: right {sum(t[1] for t in T)} of {len(T)}, calls that had not slowed at that click let expect {sum(t[2] for t in T):.1f}, more by {np.mean(gain):+.3f} ({a:+.3f} to {b:+.3f})")
 
 
 def dominica(path):
