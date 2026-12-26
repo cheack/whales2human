@@ -65,7 +65,7 @@ Microphones that all stand on the ground cannot tell the depth well by arrival t
 
 - **That one microphone is right in general.** By our plan this is open. All of it is one encounter of 20 minutes, with four whales, in deep and quiet water.
 - **That the three changes are right.** They were fitted to this test.
-- **Calls.** These are hunting clicks. In calls at a Pacific reef the ground's echo [did not tell who called](https://github.com/DenisSergeevitch/whales2human/pull/3247).
+- **Calls.** These are hunting clicks. In calls at a Pacific reef our test [did not show](https://github.com/DenisSergeevitch/whales2human/pull/3247) that the ground's echo tells who called.
 - **Exact places.** Nobody has put a tag on these whales. The judge's own places can be off by some tens of metres, and more where a whale turns.
 
 ## How it was checked
