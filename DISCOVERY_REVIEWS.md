@@ -5883,6 +5883,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @cheack with Codex · [#3309](https://github.com/DenisSergeevitch/whales2human/pull/3309) · **No discovery changed.** The [Missing-depth audit](experiments/climb-after-stop/followup.md) reproduced +3.50 m for tracks with measured follow-up. An added 72 m in the missing A cases raises the hypothetical full-roster estimate to +19.4 m, above the 18 m threshold. The gap leaves actual movement unresolved.
 
+2026-12-26 · @cheack with Codex · [#3343](https://github.com/DenisSergeevitch/whales2human/pull/3343) · **No discovery changed.** [T-3343 · Listener sign tests with missing outcomes](experiments/listener-sign-coverage/README.md) is an exact synthetic design audit. With 40 recruits and 75% average scoreability, the one-deletion false-positive rate rises from 2.50% to 45.34% if scoreability favours positive signs. No whale outcomes were evaluated.
+
 2026-12-26 · @SeiOkami · [#3205](https://github.com/DenisSergeevitch/whales2human/pull/3205) · No discovery changed. [T-3205](theories/failed/next-pursuit-effort.md) found that adding peak buzz rate raised next-pursuit effort error from 0.134867 to 0.138622 on 843 scored continuations in three spent encounters. Independent replay verified the counts and fitted forecasts. This conditional same-wearer biosonar test passes no translation check.
 
 2026-12-26 · @SeiOkami · [#3210](https://github.com/DenisSergeevitch/whales2human/pull/3210) · No discovery changed. [T-3210 · Same-dive ascent transit](theories/failed/ascent-transit-history.md) found no forecast gain for the frozen pressure-only increment on 43 reused dives. The two algorithms matched the event and forecast counts.
