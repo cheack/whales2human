@@ -174,6 +174,20 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2984 · Cross-ocean lag-1 coda tempo autocorrelation (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-tempo-lag1-autocorr/plan.md) · [`score.py`](cross-ocean-coda-tempo-lag1-autocorr/score.py) · [`check.py`](cross-ocean-coda-tempo-lag1-autocorr/check.py) · [Report](../theories/current/cross-ocean-coda-tempo-lag1-autocorr.md).
 
+## Within-whale dive duration vs. bottom-phase click pace (`S429C`)
+
+[T-2973 result](../theories/failed/s429c-dive-duration-vs-bottom-pace.md) · [Frozen plan](s429c-dive-duration-vs-bottom-pace/plan.md)
+
+Place pinned `S429C` `clall.txt` and `ListOfTagsUsed.txt` in external directory `D` (SHA-256 verified at runtime). Seed `20261224`.
+
+```sh
+python3 -I experiments/s429c-dive-duration-vs-bottom-pace/score.py --self-test
+python3 -I experiments/s429c-dive-duration-vs-bottom-pace/score.py --data-dir "$D" --json-out "$D/t2973.json"
+python3 -I experiments/s429c-dive-duration-vs-bottom-pace/check.py --data-dir "$D" --score-json "$D/t2973.json"
+```
+
+Expect `P1 | tags=67 dives=693 | b_tag=-0.0102 (33/67) p_tag=0.7611 p_sh=0.8044 CI=[-0.0757, +0.0530]`, `G1 +0.0152`, `G2 +0.0139`, `G3 -0.0032`, `VERDICT: NOT_SUPPORTED`, and `check.py PASSED (max abs diff = 2.033e-13 < 1e-9)`.
+
 [T-2717 · Mauritius optical-table eligibility](mauritius-optical-coverage/README.md) · [Report and independent review](../theories/current/mauritius-optical-coverage.md). Video review deferred pending specific permission; optical-only replay.
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
