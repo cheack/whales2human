@@ -162,6 +162,20 @@ Both readers read made-up calls that go on after the wide gap as ones that end m
 
 **Gulf of Mexico:** our reader reaches every point, the second one misses three. By the note one missed point is enough, so the live forecast stays open. **Pacific Islands:** no verdict in any case, because the eye did not agree with our reader there ([output](live.txt)).
 
+### Which calls a forecast is held against
+
+**The comparison knew too much.** By the plan the calls beside a forecast have 25 clicks or less in the end, because the long even rows of hunting whales tell nothing about calls. But when a row has nine clicks, nobody knows how long it will get. @antonakulov [saw](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8102276878) that. It makes the bar harder: rows that went on for long are missing among the ones that went on. The verdict above stays as the plan asks for it. This is the same count with other calls beside the forecasts. *How to read it: each number says how many more of 100 forecasts are right than the calls beside them let expect. Those of the last row had been heard to the end when the forecast was made.*
+
+| More right ones than these calls let expect, in 100 forecasts | Gulf, our reader | Gulf, second reader | Pacific, our reader | Pacific, second reader |
+| --- | ---: | ---: | ---: | ---: |
+| calls of 25 clicks or less in the end, as the plan has it | +16 (12 to 25) | +5 (−1 to 11) | +20 (15 to 26) | +16 (8 to 26) |
+| calls of any length | +38 (28 to 44) | +24 (14 to 31) | +40 (35 to 45) | +30 (23 to 40) |
+| calls of any length that had begun a minute before or earlier | +37 (27 to 44) | +21 (9 to 29) | +39 (35 to 47) | +28 (21 to 39) |
+
+**The verdict would be the same.** Beside calls of any length the second reader misses one point in the Gulf and not three: with its misreading taken out it is right in 76 of 100 (62 to 92), and 80 were asked for. That number does not depend on the calls beside it.
+
+The comment found a second slip. Two calls can be equally near to a forecast, and then the one that went on was taken first, always against W01. Now such calls count in equal parts. That moves no gain by more than .2 of 100.
+
 ### The call of the review
 
 It is `20190810_015712` at 420.3 s (dep03_s6), line 1286 of [calls-1.csv](calls-1.csv). At the gap of 104 ms our program had not yet told this call from the one before it. Its row began 606 ms earlier and was only 19 dB over the noise, so W01 was not asked. It spoke at the next wide gap, but saw that one only when three more clicks had come. So this forecast is late, and it is open, too. The second reader spoke there in time and was wrong: 25 more clicks of its row followed.
@@ -172,7 +186,7 @@ Many calls are short anyway. So we hold every forecast against up to three calls
 
 **A second trap lies in our reader.** If it stopped at wide gaps by itself, every wide gap would look like an ending. So it also read made-up calls whose gaps after click nine were shuffled. There the first wide gap foretells nothing, and nothing is what comes out: −1 of 100 (−6 to +5) in the Gulf, +1 (−5 to +7) in the Pacific.
 
-**Long rows cost us here.** By the plan rows of more than 25 clicks can make a forecast but never serve as comparison. Of the 61 such forecasts in the Gulf 4 are right, of the 41 in the Pacific 2. With rows of 25 clicks or less on both sides 533 of 602 are right in the Gulf where 358.5 would be expected, +29 of 100 (19 to 37), and 541 of 642 in the Pacific against 327.3, +33 (30 to 38). When the forecast is made nobody knows how long the row will be. So this describes the calls and is no better rule ([output](slowing.txt), asked in the [review](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8089038473)).
+**Long rows cost us here.** By the plan rows of more than 25 clicks can make a forecast but never serve as comparison. Of the 61 such forecasts in the Gulf 4 are right, of the 41 in the Pacific 2. With rows of 25 clicks or less on both sides 533 of 602 are right in the Gulf where 358.5 would be expected, +29 of 100 (19 to 37), and 541 of 642 in the Pacific against 327.3, +33 (30 to 38). When the forecast is made nobody knows how long the row will be. So this describes the calls and is no better rule ([output](slowing.txt), asked in the [review](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8089038473)). If rows of any length serve as comparison, too, W01 gains +45 of 100 in the Gulf and +44 in the Pacific, and +26 and +31 with the second reader ([output](count.txt)).
 
 **Late forecasts do as well as early ones.** At click 9 to 11 W01 is right in 192 of 209 Gulf calls, from click 12 on in 603 of 637. Over calls that had not slowed it gains +22 both times (11 to 34, and 12 to 30).
 
@@ -293,4 +307,4 @@ Two of the seven are no real disagreement, because the picture was too short for
 
 ## Who asked for it
 
-W01 and T03 are the work of many here. @ponikarovskii (T-1765) and @meowfield (T-1564) had tried raw sound before us, @aklto had asked what missed clicks do to W01, and @maksim201242 had asked for a sign in times of the pace in hunting buzzes (T-2436). @sergey-nechaev read our tables again and saw that the calls slow down step by step.
+W01 and T03 are the work of many here. @ponikarovskii (T-1765) and @meowfield (T-1564) had tried raw sound before us, @aklto had asked what missed clicks do to W01, and @maksim201242 had asked for a sign in times of the pace in hunting buzzes (T-2436). @sergey-nechaev read our tables again and saw that the calls slow down step by step. @antonakulov saw that the live comparison knew how long its calls would get.

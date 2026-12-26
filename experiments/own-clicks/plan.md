@@ -227,3 +227,18 @@ python3 live.py collect test.csv KEEP EVERYWHERE calls.csv everywhere.csv
 python3 live.py why test.csv KEEP live.csv calls.csv silent.csv 4
 python3 live_count.py live.csv calls.csv others.csv made-live-gulf.csv made-live-pacific.csv silent.csv drawn.csv everywhere.csv > live.txt
 ```
+
+## Added at 20:26 UTC on 26 December, after the count: which calls a live forecast is held against
+
+@antonakulov read [live.py](live.py) and [live_count.py](live_count.py) and [saw two things](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8102276878). Both are right.
+
+1. **The note of 16:09 contradicts itself.** It wants a comparison "with nothing that was not known at the moment", but with calls "of 25 clicks or less in the end". Nobody knows at the moment how long a call will get. And `live.py` wrote what was known at each click only for calls that stayed that short, so nobody could count it in another way. Now it writes this for every call, however long. In the tables only these cells changed: for our reader in 1,029 rows, 160 made-up calls and 123 rows of the stretches drawn by lot, for the second reader in 972, 154 and 96.
+2. **Ties went against W01.** Of calls that are equally near to a forecast, the ones that went on were taken first. Now they count in equal parts.
+
+**The verdict stays the one that the note of 16:09 asks for,** with calls of 25 clicks or less: the live forecast stays open. The second reader misses the same three points in the Gulf as before. Beside it [the output](live.txt) shows the same count with calls of any length, and with those alone that had begun a minute before or earlier, so that a listener could know how they had ended. There the second reader still misses one point, 80 of 100 with its misreading taken out. The practice output stays as the program of that time wrote it.
+
+`live.csv` now comes in three parts, because it got longer:
+
+```sh
+{ cat live-1.csv; tail -n +2 live-2.csv; tail -n +2 live-3.csv; } > live.csv
+```

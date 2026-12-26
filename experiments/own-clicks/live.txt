@@ -24,7 +24,10 @@ GULF: 3243 calls read afterwards, 3083 of them had nine clicks and the opening o
          what became of the wide gap afterwards, 145 wrong ones that count: it stands, but a click may be missing in it 57, clicks were found in it 56, it stands 30, a click beside it was dropped 2
       the same, with those of rows that cannot be found again as wrong ones: right 767 of 928 = 0.827 (0.789 to 0.881) in 71 encounters; without the largest (209) 610 of 719; every encounter alike 0.870
       all in time, also the open ones: right 942 of 1245 = 0.757 (0.703 to 0.835) in 76 encounters; without the largest (335) 726 of 910; every encounter alike 0.788
-      against counting, all in time: right 598 of 770, calls that had not slowed when they had as many clicks let expect 472.3, more by +0.163 (+0.121 to +0.249)
+      against counting, all in time
+         beside calls of up to 25 clicks in the end, as the plan has it: right 598 of 770, calls that had not slowed when they had as many clicks let expect 472.7, more by +0.163 (+0.121 to +0.249)
+         beside calls of any length: right 737 of 971, calls that had not slowed when they had as many clicks let expect 366.8, more by +0.381 (+0.282 to +0.438)
+         beside calls of any length that had begun a minute before or earlier: right 575 of 784, calls that had not slowed when they had as many clicks let expect 285.8, more by +0.369 (+0.274 to +0.436)
    OUR READER, WITH A LOOK INTO THE WIDE GAP
       read afterwards        right   wrong    open    late  silent   <- live
       right                    629       2      21      27     116
@@ -54,7 +57,10 @@ GULF: 3243 calls read afterwards, 3083 of them had nine clicks and the opening o
          what became of the wide gap afterwards, 458 wrong ones that count: it stands, but a click may be missing in it 211, a click beside it was dropped 97, it stands 93, clicks were found in it 57
          held against the row of our reader and not its own, right 752 of 1160 that count
       all in time, also the open ones: right 745 of 1252 = 0.595 (0.539 to 0.675) in 80 encounters; without the largest (307) 598 of 945; every encounter alike 0.665
-      against counting, all in time: right 430 of 705, calls that had not slowed when they had as many clicks let expect 391.5, more by +0.055 (-0.008 to +0.112)
+      against counting, all in time
+         beside calls of up to 25 clicks in the end, as the plan has it: right 430 of 705, calls that had not slowed when they had as many clicks let expect 391.9, more by +0.054 (-0.009 to +0.112)
+         beside calls of any length: right 536 of 904, calls that had not slowed when they had as many clicks let expect 319.3, more by +0.240 (+0.138 to +0.306)
+         beside calls of any length that had begun a minute before or earlier: right 411 of 709, calls that had not slowed when they had as many clicks let expect 260.8, more by +0.212 (+0.095 to +0.295)
    ASKED AT EVERY ARRIVAL, in 100 stretches of four minutes drawn by lot: 100 sure forecasts in time, 85 right, 13 wrong, 2 of rows that cannot be found again. Asked only around the rows that were read afterwards: 98, 84 right, 13 wrong, 1 of rows that cannot be found again. Not among them: 2
    MADE-UP CALLS HEARD LIVE: 1200, 1142 of them found and of 22 dB and more. In truth: what W01 says about the clicks that were laid into the sound
    OUR READER, NOTHING ADDED
@@ -66,8 +72,12 @@ GULF: 3243 calls read afterwards, 3083 of them had nine clicks and the opening o
       in Dominica's own order: 210 sure and in time, right by the row read afterwards 188, by the clicks that were laid in 196, the two agree in 196
       made to go on slowly after the wide gap: 309 sure and in time, right by the row read afterwards 33, by the clicks that were laid in 2, the two agree in 278
       in an order drawn by lot, so that the gap foretells nothing: 212 sure and in time, right by the row read afterwards 33, by the clicks that were laid in 28, the two agree in 201
-      gaps in an order drawn by lot, against counting: right 31 of 225, calls that had not slowed when they had as many clicks let expect 25.2, more by +0.026 (-0.022 to +0.075)
-         the real calls lie +0.137 higher (+0.072 to +0.234)
+      gaps in an order drawn by lot, against counting
+         beside calls of up to 25 clicks in the end, as the plan has it: right 31 of 225, calls that had not slowed when they had as many clicks let expect 25.2, more by +0.026 (-0.022 to +0.075)
+            the real calls lie +0.137 higher (+0.071 to +0.234)
+         beside calls of any length: right 31 of 225, calls that had not slowed when they had as many clicks let expect 25.2, more by +0.026 (-0.022 to +0.075)
+            the real calls lie +0.355 higher (+0.246 to +0.432)
+            the real calls beside calls of any length that had begun a minute before or earlier lie +0.343 higher (+0.236 to +0.425)
       of the made-up forecasts 94 of 100 right ones and 11 of 100 wrong ones are read as right live; the real calls, put right for that: 0.917 (0.839 to 1.000)
    OUR READER, WITH A LOOK INTO THE WIDE GAP
       in truth               right   wrong    open    late  silent   <- live
@@ -87,10 +97,16 @@ GULF: 3243 calls read afterwards, 3083 of them had nine clicks and the opening o
       in Dominica's own order: 202 sure and in time, right by the row read afterwards 158, by the clicks that were laid in 165, the two agree in 169
       made to go on slowly after the wide gap: 342 sure and in time, right by the row read afterwards 42, by the clicks that were laid in 5, the two agree in 303
       in an order drawn by lot, so that the gap foretells nothing: 241 sure and in time, right by the row read afterwards 40, by the clicks that were laid in 28, the two agree in 223
-      gaps in an order drawn by lot, against counting: right 30 of 225, calls that had not slowed when they had as many clicks let expect 32.2, more by -0.010 (-0.059 to +0.039)
-         the real calls lie +0.064 higher (-0.013 to +0.140)
+      gaps in an order drawn by lot, against counting
+         beside calls of up to 25 clicks in the end, as the plan has it: right 30 of 225, calls that had not slowed when they had as many clicks let expect 32.5, more by -0.011 (-0.061 to +0.038)
+            the real calls lie +0.065 higher (-0.014 to +0.142)
+         beside calls of any length: right 30 of 226, calls that had not slowed when they had as many clicks let expect 30.5, more by -0.002 (-0.049 to +0.046)
+            the real calls lie +0.242 higher (+0.130 to +0.323)
+            the real calls beside calls of any length that had begun a minute before or earlier lie +0.214 higher (+0.091 to +0.308)
       of the made-up forecasts 80 of 100 right ones and 13 of 100 wrong ones are read as right live; the real calls, put right for that: 0.756 (0.616 to 0.919)
    AT ITS MOMENT, gulf: stays open. Not reached: second reader with its misreading taken out; second reader against counting; second reader against an order drawn by lot
+      beside calls of any length not reached: second reader with its misreading taken out
+      beside calls of any length that had begun a minute before or earlier not reached: second reader with its misreading taken out
 
 PACIFIC: 1951 calls read afterwards, 1806 of them had nine clicks and the opening of W01 at some moment live. 167 more rows had, that do not count afterwards, and 80 that cannot be found again
    with the 3.2 s of sound that come after the call the same program gives the row that was read afterwards, click by click, in 1968 of 1973, with all the sound that follows in 1973
@@ -117,7 +133,10 @@ PACIFIC: 1951 calls read afterwards, 1806 of them had nine clicks and the openin
          what became of the wide gap afterwards, 183 wrong ones that count: it stands 105, clicks were found in it 41, it stands, but a click may be missing in it 32, a click beside it was dropped 5
       the same, with those of rows that cannot be found again as wrong ones: right 715 of 919 = 0.778 (0.708 to 0.864) in 43 encounters; without the largest (198) 593 of 721; every encounter alike 0.735
       all in time, also the open ones: right 812 of 1063 = 0.764 (0.698 to 0.841) in 48 encounters; without the largest (230) 671 of 833; every encounter alike 0.714
-      against counting, all in time: right 528 of 674, calls that had not slowed when they had as many clicks let expect 395.0, more by +0.197 (+0.150 to +0.263)
+      against counting, all in time
+         beside calls of up to 25 clicks in the end, as the plan has it: right 528 of 674, calls that had not slowed when they had as many clicks let expect 395.3, more by +0.197 (+0.149 to +0.263)
+         beside calls of any length: right 638 of 833, calls that had not slowed when they had as many clicks let expect 302.2, more by +0.403 (+0.350 to +0.452)
+         beside calls of any length that had begun a minute before or earlier: right 449 of 596, calls that had not slowed when they had as many clicks let expect 215.8, more by +0.391 (+0.347 to +0.466)
    OUR READER, WITH A LOOK INTO THE WIDE GAP
       read afterwards        right   wrong    open    late  silent   <- live
       right                    608       5      28      28      85
@@ -147,7 +166,10 @@ PACIFIC: 1951 calls read afterwards, 1806 of them had nine clicks and the openin
          what became of the wide gap afterwards, 362 wrong ones that count: it stands 167, it stands, but a click may be missing in it 73, a click beside it was dropped 66, clicks were found in it 56
          held against the row of our reader and not its own, right 666 of 990 that count
       all in time, also the open ones: right 679 of 1097 = 0.619 (0.495 to 0.739) in 52 encounters; without the largest (249) 595 of 848; every encounter alike 0.556
-      against counting, all in time: right 460 of 677, calls that had not slowed when they had as many clicks let expect 350.8, more by +0.161 (+0.082 to +0.263)
+      against counting, all in time
+         beside calls of up to 25 clicks in the end, as the plan has it: right 460 of 677, calls that had not slowed when they had as many clicks let expect 351.3, more by +0.161 (+0.082 to +0.261)
+         beside calls of any length: right 519 of 826, calls that had not slowed when they had as many clicks let expect 269.2, more by +0.302 (+0.227 to +0.403)
+         beside calls of any length that had begun a minute before or earlier: right 362 of 589, calls that had not slowed when they had as many clicks let expect 195.3, more by +0.283 (+0.208 to +0.393)
    ASKED AT EVERY ARRIVAL, in 100 stretches of four minutes drawn by lot: 154 sure forecasts in time, 126 right, 27 wrong, 1 of rows that cannot be found again. Asked only around the rows that were read afterwards: 151, 125 right, 26 wrong, 0 of rows that cannot be found again. Not among them: 3
    MADE-UP CALLS HEARD LIVE: 1200, 970 of them found and of 22 dB and more. In truth: what W01 says about the clicks that were laid into the sound
    OUR READER, NOTHING ADDED
@@ -159,8 +181,12 @@ PACIFIC: 1951 calls read afterwards, 1806 of them had nine clicks and the openin
       in Dominica's own order: 127 sure and in time, right by the row read afterwards 113, by the clicks that were laid in 112, the two agree in 118
       made to go on slowly after the wide gap: 226 sure and in time, right by the row read afterwards 38, by the clicks that were laid in 4, the two agree in 190
       in an order drawn by lot, so that the gap foretells nothing: 148 sure and in time, right by the row read afterwards 28, by the clicks that were laid in 17, the two agree in 133
-      gaps in an order drawn by lot, against counting: right 29 of 157, calls that had not slowed when they had as many clicks let expect 41.7, more by -0.081 (-0.150 to -0.011)
-         the real calls lie +0.278 higher (+0.192 to +0.373)
+      gaps in an order drawn by lot, against counting
+         beside calls of up to 25 clicks in the end, as the plan has it: right 29 of 157, calls that had not slowed when they had as many clicks let expect 41.5, more by -0.080 (-0.149 to -0.010)
+            the real calls lie +0.276 higher (+0.190 to +0.372)
+         beside calls of any length: right 29 of 157, calls that had not slowed when they had as many clicks let expect 41.5, more by -0.080 (-0.149 to -0.010)
+            the real calls lie +0.483 higher (+0.394 to +0.567)
+            the real calls beside calls of any length that had begun a minute before or earlier lie +0.471 higher (+0.388 to +0.574)
       of the made-up forecasts 91 of 100 right ones and 18 of 100 wrong ones are read as right live; the real calls, put right for that: 0.847 (0.735 to 0.988)
    OUR READER, WITH A LOOK INTO THE WIDE GAP
       in truth               right   wrong    open    late  silent   <- live
@@ -180,7 +206,13 @@ PACIFIC: 1951 calls read afterwards, 1806 of them had nine clicks and the openin
       in Dominica's own order: 169 sure and in time, right by the row read afterwards 127, by the clicks that were laid in 139, the two agree in 137
       made to go on slowly after the wide gap: 286 sure and in time, right by the row read afterwards 34, by the clicks that were laid in 2, the two agree in 254
       in an order drawn by lot, so that the gap foretells nothing: 182 sure and in time, right by the row read afterwards 40, by the clicks that were laid in 25, the two agree in 157
-      gaps in an order drawn by lot, against counting: right 34 of 173, calls that had not slowed when they had as many clicks let expect 30.5, more by +0.020 (-0.039 to +0.082)
-         the real calls lie +0.141 higher (+0.042 to +0.262)
+      gaps in an order drawn by lot, against counting
+         beside calls of up to 25 clicks in the end, as the plan has it: right 34 of 173, calls that had not slowed when they had as many clicks let expect 30.8, more by +0.018 (-0.042 to +0.081)
+            the real calls lie +0.142 higher (+0.043 to +0.263)
+         beside calls of any length: right 34 of 173, calls that had not slowed when they had as many clicks let expect 30.2, more by +0.022 (-0.039 to +0.084)
+            the real calls lie +0.280 higher (+0.183 to +0.396)
+            the real calls beside calls of any length that had begun a minute before or earlier lie +0.261 higher (+0.162 to +0.390)
       of the made-up forecasts 80 of 100 right ones and 13 of 100 wrong ones are read as right live; the real calls, put right for that: 0.788 (0.578 to 1.000)
    AT ITS MOMENT, pacific: stays open. Not reached: our reader as read; second reader with its misreading taken out
+      beside calls of any length not reached: our reader as read; second reader with its misreading taken out
+      beside calls of any length that had begun a minute before or earlier not reached: our reader as read; second reader with its misreading taken out

@@ -415,10 +415,10 @@ COLUMNS = "sea deployment encounter file start kind clicks second_clicks since_m
 
 def cells(v, way, start, clicks):
     """the forecast of one way as cells of a table. click: number of the click that ends the wide gap, in the row as it was then; after: clicks that were heard after it before the gap was seen; left: clicks of the row read afterwards that come after it; run_ms, pace_ms: time since the first click and pace of the opening.
-    states, for calls of up to 25 clicks: gaps so far, time since the first click, pace, clicks still to come, for each click before W01 speaks"""
+    states: gaps so far, time since the first click, pace, clicks still to come, for each click before W01 speaks, however long the row gets"""
     x = v[way]; o = {} if x is None else dict(click=x["gap"] + 1, after=x["after"], sure=int(x["sure"]), left="" if x["left"] is None else x["left"], run_ms=f"{1e3 * (x['end'] - x['t'][0]):.1f}", pace_ms=f"{1e3 * x['pace']:.2f}", end_ms=f"{1e3 * (x['end'] - start):.1f}", gap_ms=f"{1e3 * (x['end'] - x['t'][x['gap'] - 1]):.1f}",
                                                gaps_ms=" ".join(f"{1e3 * g:.1f}" for g in np.diff(x["t"])), found=" ".join(f"{a}:{b}:{c:.2f}:{e:.2f}" for a, b, c, e in x.get("found", ())))
-    o["states"] = " ".join(f"{a}:{1e3 * b:.0f}:{1e3 * c:.1f}:{e}" for a, b, c, e in v[way + "_states"] if e is not None) if clicks and clicks <= count.LONGEST else ""; return o
+    o["states"] = " ".join(f"{a}:{1e3 * b:.0f}:{1e3 * c:.1f}:{e}" for a, b, c, e in v[way + "_states"] if e is not None) if clicks else ""; return o
 
 
 def collect(table, keep, out, calls, live):

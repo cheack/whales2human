@@ -14,6 +14,7 @@ SURE = "right", "wrong"
 NAMES = dict(cut="our reader, nothing added", look="our reader, with a look into the wide gap", second="second reader, told the nine clicks that our reader has at that moment")
 WORDS = "right", "wrong", "open", "late", "silent"
 ORDERS = dict(count.ORDERS, on="made to go on slowly after the wide gap")
+BESIDE = {f"calls of up to {count.LONGEST} clicks in the end, as the plan has it": (count.LONGEST, None), "calls of any length": (np.inf, None), "calls of any length that had begun a minute before or earlier": (np.inf, 60.)}      # which calls serve as comparison: the most clicks that they have in the end, and how many seconds before the forecast's call they began
 
 
 def word(r, way):
@@ -24,17 +25,23 @@ def word(r, way):
     return "lost" if r[way + "_left"] == "" else "right" if int(r[way + "_left"]) <= 2 else "wrong"
 
 
-def against(R, way):
-    """count.counting with everything as it was known at the moment: for every forecast in time up to three other calls of the encounter (of up to 25 clicks in the end) that had not slowed when they had as many clicks, with the time since the
-    first click within 100 ms and the pace within 10 ms: encounter, right or not, share of those that ended within two clicks"""
-    B = collections.defaultdict(list); o = []
+def nearest(P, most=3):
+    """P: distance of a call, does it end within two clicks. The share of the nearest ones that do. If several are equally far when the last places are given away, they share them, so that it plays no part how they end"""
+    n = min(most, len(P)); edge = sorted(d for d, _ in P)[n - 1]; sure, tied = [h for d, h in P if d < edge], [h for d, h in P if d == edge]; return (sum(sure) + (n - len(sure)) * sum(tied) / len(tied)) / n
+
+
+def against(R, way, longest, before=None):
+    """count.counting with what was known at the moment: for every forecast in time up to three other calls of the encounter that had not slowed when they had as many clicks, with the time since the first click within 100 ms and the pace within 10 ms: encounter, right or not, share of those that ended within two clicks.
+    LONGEST: calls with more clicks in the end do not serve as comparison. The plan asks for that, but nobody can know it at the moment, as @antonakulov saw. BEFORE: only calls that had begun so many seconds earlier serve, so that a listener could know how they had ended"""
+    B = collections.defaultdict(list); o = []; at = [count.seconds(r["file"]) + float(r["start"]) if before else 0. for r in R]
     for i, r in enumerate(R):
+        if int(r["second_clicks" if way == "second" else "clicks"] or 0) > longest: continue
         S = [[float(x) for x in s.split(":")] for s in r[way + "_states"].split()]
         for k, t, p, left in {s[0]: s for s in S[::-1]}.values(): B[r["encounter"], k].append((i, t, p, left))        # the first moment at which the row had so many clicks
     for i, r in enumerate(R):
         if word(r, way) not in ("right", "wrong", "open") or r[way + "_left"] == "": continue
-        t, p = float(r[way + "_run_ms"]), float(r[way + "_pace_ms"]); P = sorted((abs(u - t) + 4 * abs(q - p), left <= 2) for j, u, q, left in B[r["encounter"], float(r[way + "_click"]) - 1] if j != i and abs(u - t) <= 100 and abs(q - p) <= 10)
-        if P: o.append((r["encounter"], int(r[way + "_left"]) <= 2, float(np.mean([h for _, h in P[:3]]))))
+        t, p = float(r[way + "_run_ms"]), float(r[way + "_pace_ms"]); P = [(round(abs(u - t) + 4 * abs(q - p), 6), left <= 2) for j, u, q, left in B[r["encounter"], float(r[way + "_click"]) - 1] if j != i and abs(u - t) <= 100 and abs(q - p) <= 10 and not (before and at[j] > at[i] - before)]
+        if P: o.append((r["encounter"], int(r[way + "_left"]) <= 2, nearest(P)))
     return o
 
 
@@ -83,7 +90,9 @@ def real(sea, Q, R, silent):
         if way == "second": o = [int((np.cumsum(then[key(r)]["g"]) > float(r["second_end_ms"]) / 1e3 + count.SAME).sum()) <= 2 for r in f if r["kind"] == "counted"]; print(f"         held against the row of our reader and not its own, right {sum(o)} of {len(o)} that count")
         if way == "cut": share("the same, with those of rows that cannot be found again as wrong ones", [word(r, way) == "right" for r in R if word(r, way) in (*SURE, "lost")], [r["encounter"] for r in R if word(r, way) in (*SURE, "lost")])
         f = [r for r in known if word(r, way) in (*SURE, "open")]; share("all in time, also the open ones", [int(r[way + "_left"]) <= 2 for r in f], [r["encounter"] for r in f])
-        if way != "look": G = against(known, way); keep[way] += [G, gain("against counting, all in time", G, [u for u, *_ in G])]
+        if way != "look":
+            print("      against counting, all in time"); keep[way].append({})
+            for name, pool in BESIDE.items(): G = against(known, way, *pool); keep[way][1][name] = [G, gain("   beside " + name, G, [u for u, *_ in G])]
     return keep
 
 
@@ -104,23 +113,27 @@ def made(M, Q, R, keep):
             o = [r for r in f if r["order"] == order]; a, b = [word(r, way) == "right" for r in o], [int(r[way + "_true"]) <= 2 for r in o]
             print(f"      {ORDERS[order]}: {len(o)} sure and in time, right by the row read afterwards {sum(a)}, by the clicks that were laid in {sum(b)}, the two agree in {sum(x == y for x, y in zip(a, b))}")
         if way == "look": continue
-        N = against([dict(r, encounter="") for r in M if count.good(r) and r["order"] == "lot"], way); gain("gaps in an order drawn by lot, against counting", N, range(len(N))); G = keep[way][1]
-        c, d = np.percentile(count.again(more(G), [u for u, *_ in G]) - count.again(more(N), range(len(N)), seed=2), (2.5, 97.5)); print(f"         the real calls lie {np.mean(more(G)) - np.mean(more(N)):+.3f} higher ({c:+.3f} to {d:+.3f})")
+        print("      gaps in an order drawn by lot, against counting")
+        for name, (longest, before) in BESIDE.items():                                            # a made-up call has no others before it, there all of them serve
+            N = against([dict(r, encounter="") for r in M if count.good(r) and r["order"] == "lot"], way, longest); G = keep[way][1][name][0]
+            if not before: gain("   beside " + name, N, range(len(N)))
+            c, d = np.percentile(count.again(more(G), [u for u, *_ in G]) - count.again(more(N), range(len(N)), seed=2), (2.5, 97.5)); print(f"            the real calls{' beside ' + name if before else ''} lie {np.mean(more(G)) - np.mean(more(N)):+.3f} higher ({c:+.3f} to {d:+.3f})"); keep[way][1][name].append(c)
         X = count.natural([dict(r, x=tell(r, way)) for r in M]); Y = [dict(r, x=tell(at.get((r["file"], r["start"]), collections.defaultdict(str)), way)) for r in Q] + [dict(r, x=tell(r, way)) for r in R if r["kind"] == "other"]
-        A = count.misread(X, "x"); ok, no = (A[0, j] / max(A[:2, j].sum(), 1e-9) for j in (0, 1)); p, low, high = count.shares(Y, X, "x"); keep[way] += [c, ok - no, p, low]
+        A = count.misread(X, "x"); ok, no = (A[0, j] / max(A[:2, j].sum(), 1e-9) for j in (0, 1)); p, low, high = count.shares(Y, X, "x"); keep[way] += [ok - no, p, low]
         print(f"      of the made-up forecasts {100 * ok:.0f} of 100 right ones and {100 * no:.0f} of 100 wrong ones are read as right live; the real calls, put right for that: {p:.3f} ({low:.3f} to {high:.3f})")
 
 
 def verdict(sea, keep):
-    """what the dated note of the plan asks for"""
-    (share, low, n, units), *_ = keep["cut"]; no = []
-    if n < count.LEAST or units < count.UNITS: no.append(f"only {n} forecasts in {units} encounters")
-    if not (share >= count.SHARE and low >= count.LOW): no.append("our reader as read")
-    for way in ("cut", "second"):
-        _, _, counting, lot, tells, p, low = keep[way]; name = NAMES[way].split(",")[0]
-        for good, what in ((tells >= count.TELL, "cannot tell"), (p >= count.SHARE and low >= count.LOW, "with its misreading taken out"), (counting > 0, "against counting"), (lot > 0, "against an order drawn by lot")):
-            if not good: no.append(f"{name} {what}")
-    print(f"   AT ITS MOMENT, {sea}: " + ("stays open. Not reached: " + "; ".join(no) if no else "all bars reached"))
+    """what the dated note of the plan asks for. Only the first line is the verdict, the others show what is missing beside other calls"""
+    for name in BESIDE:
+        (share, low, n, units), *_ = keep["cut"]; no = []
+        if n < count.LEAST or units < count.UNITS: no.append(f"only {n} forecasts in {units} encounters")
+        if not (share >= count.SHARE and low >= count.LOW): no.append("our reader as read")
+        for way in ("cut", "second"):
+            _, beside, tells, p, low = keep[way]; _, counting, lot = beside[name]; reader = NAMES[way].split(",")[0]
+            for good, what in ((tells >= count.TELL, "cannot tell"), (p >= count.SHARE and low >= count.LOW, "with its misreading taken out"), (counting > 0, "against counting"), (lot > 0, "against an order drawn by lot")):
+                if not good: no.append(f"{reader} {what}")
+        print(f"      beside {name} not reached: " + ("; ".join(no) or "nothing") if BESIDE[name] != (count.LONGEST, None) else f"   AT ITS MOMENT, {sea}: " + ("stays open. Not reached: " + "; ".join(no) if no else "all bars reached"))
 
 
 def main(live, calls, others, *more):
