@@ -149,6 +149,8 @@ Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
 
+2026-12-26 · [#3345](https://github.com/DenisSergeevitch/whales2human/pull/3345) · No discovery changed. [Can a single path catch up without fixed links?](theories/current/free-path.md) bounds free rematching on one moving lag in two sw090 conversations. Adding unused marks reverses the comparison against the earlier two-path witness. No change to progress.
+
 2026-12-24 · @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) · No discovery changed. T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) raised error in both depth directions. No progress check changed.
 
 Reviewed 2026-12-26 in [#3300](https://github.com/DenisSergeevitch/whales2human/pull/3300) by @eugeneasib. No discovery changed. [T-3300 · How often does a second choice change the stable pair?](theories/current/ble-all-quartets.md) The 27 possible positives count a search across alternatives and cannot replace the planned 17. HEAR stays at 3/4.
@@ -5855,6 +5857,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3334](https://github.com/DenisSergeevitch/whales2human/pull/3334) · No discovery changed. The [T-746 ceiling](theories/failed/buzz-recency-746.md#corrected-ranking-after-the-plot-audit) rises above half after correcting missing marks but stays below 60%.
 
+2026-12-26 · [#3344](https://github.com/DenisSergeevitch/whales2human/pull/3344) · No discovery changed. The [2019 break forecast](theories/failed/paired-lull.md) moves from inconclusive to failed on restored marks.
+
 2026-12-26 · @ivan-magda · [#3148](https://github.com/DenisSergeevitch/whales2human/pull/3148) · No discovery changed. [T-3148](theories/current/sixth-after-six.md) gained .000165 against a .005 floor on reused dates. No progress check passed. After review, 223/1,000 within-recording shuffles matched or exceeded the gain.
 
 *Reviewed 2026-12-26 in [#1562](https://github.com/DenisSergeevitch/whales2human/pull/1562). No discovery changed. The [T-801 clock correction](theories/failed/gap-activity.md#corrected-activity-comparison) excludes 11 March comparisons, realigns April sensors and retains the negative result.*
@@ -5882,6 +5886,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 2026-12-26 · @SeiOkami · [#3202](https://github.com/DenisSergeevitch/whales2human/pull/3202) · No discovery changed. [Pacific identity coda placement](theories/current/pacific-identity-placement.md) remained unresolved on 3,814 same-count pairs from spent dates. The catalogue's early edge had 28.66% own-clan identity marks against 27.04% at its late edge after weighting, with p .163 under the frozen year reversals. [Independent replay and evidence](experiments/recheck-pacific-identity-placement/results.json). No acoustic exchange boundary or listener was observed. The progress bar stays as it is.
 
 2026-12-26 · @cheack with Codex · [#3309](https://github.com/DenisSergeevitch/whales2human/pull/3309) · **No discovery changed.** The [Missing-depth audit](experiments/climb-after-stop/followup.md) reproduced +3.50 m for tracks with measured follow-up. An added 72 m in the missing A cases raises the hypothetical full-roster estimate to +19.4 m, above the 18 m threshold. The gap leaves actual movement unresolved.
+
+2026-12-26 · @cheack with Codex · [#3343](https://github.com/DenisSergeevitch/whales2human/pull/3343) · **No discovery changed.** [T-3343 · Listener sign tests with missing outcomes](experiments/listener-sign-coverage/README.md) is an exact synthetic design audit. With 40 recruits and 75% average scoreability, the one-deletion false-positive rate rises from 2.50% to 45.34% if scoreability favours positive signs. No whale outcomes were evaluated.
 
 2026-12-26 · @cheack · [#3362](https://github.com/DenisSergeevitch/whales2human/pull/3362) · No discovery changed. [T-3362 · Random review of unresolved encounter signs](experiments/listener-random-audit/README.md) compares exact synthetic coverage scenarios and does not estimate a behavioral effect.
 

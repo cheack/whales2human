@@ -3,6 +3,8 @@
 
 [T-3362 · Random second review for unresolved encounter signs](listener-random-audit/README.md) · [Frozen plan](listener-random-audit/plan.md). Exact synthetic replay. At 75% sign-independent coverage, expect 83.29% power with up to ten reviews versus 10.01% without.
 
+[T-3343 · Listener sign test under incomplete coverage](listener-sign-coverage/README.md) · [Frozen plan](listener-sign-coverage/plan.md). Exact synthetic replay. Expect 39 recruits for the one-encounter deletion rule at 75% scoreability and a 75% positive-sign alternative.
+
 **Inputs.** [`tools/originals.py`](../tools/originals.md) fetches the original files that a study pins, for example `python3 tools/originals.py get "$D" experiments/duet` ([#3093](https://github.com/DenisSergeevitch/whales2human/pull/3093)).
 
 
@@ -183,6 +185,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 [T-3111 · Negative control](multi-timing/README.md) · [Report](../theories/failed/multi-timing.md)
 
 [T-2813 · Last hunting buzz opening (T-2660 cross-ocean replication)](../theories/failed/last-buzz-opening.md) · [Plan](last-buzz-opening/plan.md) · [Results JSON](last-buzz-opening/results.json) · [Check](last-buzz-opening/check.py) (zero `S590Z` overlap; `FAIL` on `open_gap_15`, pure-Python verifier `PASS max_err=4.547e-13`).
+
+[T-3345 · Can a single path catch up without fixed links?](../theories/current/free-path.md) · [Replay](free-path/README.md). Allow every click to change partners and compare the best count with and without the unused marks.
 
 [T-2978 · Descent click-onset vs. ascent cessation depth (`S429C`)](s429c-ascent-descent-depth-span/plan.md) · [`score.py`](s429c-ascent-descent-depth-span/score.py) · [`check.py`](s429c-ascent-descent-depth-span/check.py) · [Report](../theories/current/s429c-ascent-descent-depth-span.md).
 
@@ -52278,6 +52282,35 @@ lead before B's preceding minute in seconds, flags, probabilities and
 losses. None marks an unavailable later comparison. The 11 drop lines
 give block start in epoch seconds, number removed, refitted gain and
 affected B rows. See the [plan](paired-lull-plan.md).
+
+### Paired lulls after the plot audit
+
+[Repair plan](lull-repair-plan.md) · [Results](../theories/failed/paired-lull.md)
+
+Continue with the environment and original data.Rdata above.
+Save the separate [S300F Appendix B](../SOURCES.md#s300f-norwegian-depth-plots)
+as PLOTS.pdf in the same external folder. No manual adjustments.
+
+~~~sh
+"$P" -m pip install PyMuPDF==2.3
+"$P" -I experiments/buzz-marks/plots.py read "$D/PLOTS.pdf" "$D/pages.npz"
+"$P" -I experiments/lull_repair.py "$D/data.Rdata" "$D/pages.npz" --details --blocks
+"$P" -I experiments/lull_repair.py "$D/data.Rdata" "$D/pages.npz" --edges
+~~~
+
+Expect 78 panels, 10,190 circles and 140 / 117 restored marks.
+The optional [boundary check](../theories/failed/paired-lull.md#two-boundary-flags-can-reverse-the-sign)
+switches S160W rows 5379 and 14429 individually and together.
+Compare each both, train and test equal line (baseline, updated,
+rotated losses). Subtract the second from the first. Expect −.000336,
+−.000092 and +.000067 for both pools changed.
+Membership lines show experiment, common rows, removed, added and
+changes to cue, outcome and features among common rows. Training
+and test labels identify the two sources of cases. Added lines
+give experiment, count and mean baseline minus updated error for
+new test rows. Expect 451 published, 500 filled and 451 dropped
+forecasts. Gains with only training or only test repaired are
++.001663 and −.000710. Both repaired give −.000494.
 
 ## Buzz bin comparison
 
