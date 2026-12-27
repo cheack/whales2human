@@ -1,0 +1,34 @@
+4180 trains with a size
+share of pairs within, ms: (0.02, 0.04, 0.1, 0.15)
+  near 0.5-3.1 h                  7298 pairs  9.5%  19.6%  41.5%  55.5%
+  1-3 days                       34518 pairs  6.1%  12.5%  29.4%  41.0%
+  5-30 days                     249295 pairs  4.9%  10.5%  25.2%  35.2%
+  consecutive in a recording       385 pairs  15.8%  27.5%  55.3%  66.2%
+  any in turn                      452 pairs  15.7%  27.4%  55.3%  65.5%
+  overlapping in a recording      1244 pairs  20.2%  35.4%  61.4%  74.7%
+same start and file among overlapping: 47
+pairs 0.15 ms apart or more: near 45%, consecutive 34%
+stand-in for other whales: 5-30 days
+  within 0.02 ms: returns 41% (29% to 64%) of all near pairs; of the planned pairs 31%
+  within 0.04 ms: returns 53% (40% to 73%) of all near pairs; of the planned pairs 40%
+  within 0.1 ms: returns 54% (42% to 70%) of all near pairs; of the planned pairs 41%
+  within 0.15 ms: returns 65% (52% to 82%) of all near pairs; of the planned pairs 50%
+stand-in for other whales: 1-3 days
+  within 0.02 ms: returns 34% (22% to 56%) of all near pairs; of the planned pairs 26%
+  within 0.04 ms: returns 47% (34% to 68%) of all near pairs; of the planned pairs 36%
+  within 0.1 ms: returns 47% (36% to 63%) of all near pairs; of the planned pairs 36%
+  within 0.15 ms: returns 57% (45% to 75%) of all near pairs; of the planned pairs 43%
+stand-in for other whales: overlapping in a recording
+  within 0.02 ms: returns 247% (109% to 1198%) of all near pairs; of the planned pairs 187%
+  within 0.04 ms: returns 202% (131% to 519%) of all near pairs; of the planned pairs 153%
+  within 0.1 ms: returns 326% (135% to 1828%) of all near pairs; of the planned pairs 248%
+  within 0.15 ms: returns 227% (133% to 643%) of all near pairs; of the planned pairs 172%
+overlapping trains as the sample of one whale, 5-30 days as other whales
+  all overlapping, within 0.02 ms (20.2% of one-whale pairs): returns 30% (23% to 37%); of the planned pairs 17%
+  all overlapping, within 0.04 ms (35.4% of one-whale pairs): returns 37% (29% to 44%); of the planned pairs 21%
+  all overlapping, within 0.1 ms (61.4% of one-whale pairs): returns 45% (37% to 53%); of the planned pairs 26%
+  all overlapping, within 0.15 ms (74.7% of one-whale pairs): returns 51% (43% to 59%); of the planned pairs 29%
+  without those that start together, within 0.02 ms (20.4% of one-whale pairs): returns 29% (22% to 37%); of the planned pairs 16%
+  without those that start together, within 0.04 ms (35.6% of one-whale pairs): returns 36% (29% to 44%); of the planned pairs 20%
+  without those that start together, within 0.1 ms (61.7% of one-whale pairs): returns 45% (37% to 52%); of the planned pairs 25%
+  without those that start together, within 0.15 ms (74.9% of one-whale pairs): returns 51% (43% to 59%); of the planned pairs 29%
